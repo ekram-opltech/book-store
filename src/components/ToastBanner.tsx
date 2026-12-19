@@ -1,0 +1,17 @@
+"use client";
+
+import React from "react";
+import { CheckCircle2 } from "lucide-react";
+import { useStore } from "@/context/StoreContext";
+
+export function ToastBanner() {
+  const { toastMessage } = useStore();
+  if (!toastMessage) return null;
+
+  return (
+    <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl bg-ink px-4 py-3 text-sm font-medium text-white shadow-2xl border border-white/15 animate-in fade-in slide-in-from-bottom-3">
+      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+      <span>{toastMessage}</span>
+    </div>
+  );
+}
